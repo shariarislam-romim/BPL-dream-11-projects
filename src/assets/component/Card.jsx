@@ -3,12 +3,13 @@ import { useState } from "react";
 import { FaUser } from "react-icons/fa";
 import { FaFlag } from "react-icons/fa6";
 
-const Card = ({data,setCoin,coin}) => {
+const Card = ({data,setCoin,coin,selectPlayer,setSelectPlayer}) => {
     const [isSelect,setIsSelect] = useState(false);
-    // console.log(data.price)
+    // console.log(data)
     const handlePlayer = () =>{
         
         let newCoin =coin - data.price
+        // console.log(newCoin)
         if(newCoin >= 0){
             setCoin(coin - data.price)
         }else{
@@ -19,8 +20,10 @@ const Card = ({data,setCoin,coin}) => {
         alert(`${data.playerName}`)
         setIsSelect(true); 
 
+        setSelectPlayer([...selectPlayer,data])
 
     }
+    // console.log(selectPlayer)
 
     return (
         <div className="card bg-base-100  shadow-sm">
@@ -50,6 +53,7 @@ const Card = ({data,setCoin,coin}) => {
     
         <div className="card-actions justify-between">
             <p className="font-semibold">Price :$ {data.price}</p>
+
         <button className="btn" 
         onClick={handlePlayer}
         disabled={isSelect ? true : false}

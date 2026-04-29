@@ -8,10 +8,12 @@ const Player = ({playerPromise,setCoin,coin}) => {
     // console.log(playerPromise);
     
     const playerData= use(playerPromise)
-    console.log(playerData);
+    // console.log(playerData);
 
     const [select,setSelect] = useState("available");
-    console.log(select,"selected Type")
+    // console.log(select,"selected Type")
+
+    const [selectPlayer,setSelectPlayer]=useState([])
     return (
         <div className="container mx-auto my-15">
             {/* Players : {playerData.length} */}
@@ -19,7 +21,10 @@ const Player = ({playerPromise,setCoin,coin}) => {
     <div className="flex justify-between gap-4 items-center mb-3">
         {select === "available" 
         ? <h2 className="font-bold text-2xl">Available Players</h2> 
-        : <h2 className="font-bold text-2xl">Selected Players(2/6)</h2>}
+        : <h2 className="font-bold text-2xl">
+            Selected Players
+            ({selectPlayer.length}/{playerData.length})
+            </h2>}
        
 
         <div className="">
@@ -30,13 +35,15 @@ const Player = ({playerPromise,setCoin,coin}) => {
             <button
             onClick={()=>setSelect("selected")}
             className={`btn ${select === "selected" 
-            ? "bg-[#E7FE29]" : "bg-white"} rounded-l-none rounded-r-2xl`}>Selected(0)</button>
+            ? "bg-[#E7FE29]" : "bg-white"} rounded-l-none rounded-r-2xl`}>
+                Selected({selectPlayer.length})
+                </button>
         </div>
     </div>
 
         {select === "available" ?
-         <Available playerData={playerData} setCoin={setCoin} coin={coin}></Available> 
-         : <Selected></Selected>}
+         <Available playerData={playerData} setCoin={setCoin} coin={coin} setSelectPlayer={setSelectPlayer} selectPlayer={selectPlayer}></Available> 
+         : <Selected selectPlayer={selectPlayer} setSelectPlayer={setSelectPlayer} setCoin={setCoin} coin={coin}></Selected>}
     </div>
     );
 };
